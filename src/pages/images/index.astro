@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Markdown from '../../components/Markdown.astro';
+import ImageUploader from './_components/ImageUploader.tsx';
+
+const explainer = `
+Upload images and get publicly accessible URLs. Images are stored in [Netlify Blobs](https://docs.netlify.com/blobs/overview/) and served via a public API endpoint.
+
+Upload any JPEG, PNG, GIF, WebP, or SVG image (up to 10MB) and share the public URL with anyone.
+`;
+---
+
+<Layout title="Images">
+    <h1 class="mb-10">Image Upload</h1>
+    <Markdown content={explainer} class="mb-12" />
+    <ImageUploader client:load />
+</Layout>
